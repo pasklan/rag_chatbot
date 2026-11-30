@@ -4,6 +4,9 @@ Este projeto é um chatbot baseado em **RAG (Retrieval-Augmented Generation)** d
 
 ---
 
+<img width="1910" height="873" alt="msedge_jR3kvIg8Ct" src="https://github.com/user-attachments/assets/e40f7af4-0183-40b6-8a67-f29042c4a9be" />
+
+
 ## Funcionalidades principais
 
 * **Upload de PDFs**: Faça upload de um ou mais arquivos PDF pela barra lateral.
