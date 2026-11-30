@@ -4,7 +4,10 @@ Chatbot em **Streamlit** que responde perguntas sobre os seus PDFs usando **RAG 
 
 Projeto de prova de conceito (POC), pensado para demonstrações.
 
-## Como funciona
+<img width="1910" height="873" alt="msedge_jR3kvIg8Ct" src="https://github.com/user-attachments/assets/e40f7af4-0183-40b6-8a67-f29042c4a9be" />
+
+
+## Funcionalidades principais
 
 ```mermaid
 flowchart LR
@@ -42,59 +45,7 @@ flowchart LR
 - Python 3.12
 - Uma assinatura do **OpenCode Go** e uma chave de API ([console](https://opencode.ai/console/go))
 
-## Instalação
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env   # depois preencha OPENCODE_API_KEY
-```
-
-## Configuração
-
-Todas as variáveis ficam no `.env` e são **obrigatórias**. Se alguma faltar, o app não sobe e o erro diz qual é.
-
-| Variável | Descrição | Exemplo |
-|---|---|---|
-| `OPENCODE_API_KEY` | Chave de API do OpenCode Go | |
-| `OPENCODE_BASE_URL` | Endpoint compatível com a OpenAI | `https://opencode.ai/inference/go/openai/v1` |
-| `OPENCODE_CHAT_MODELS` | Modelos exibidos na barra lateral, separados por vírgula. O primeiro é o padrão | `deepseek-v4.1-flash,mimo-v2.6-flash,glm-5.3-flash` |
-| `OPENCODE_EMBEDDING_MODEL` | Modelo usado para gerar os embeddings | `qwen3-embedding-8b` |
-
-Para ver os modelos disponíveis na sua assinatura, com preços e qual API cada um usa:
-
-```bash
-curl -H "Authorization: Bearer $OPENCODE_API_KEY" https://opencode.ai/inference/go/v1/models
-```
-
-Os modelos de chat precisam aceitar a API `chat-completions` (campo `recommended_api` na resposta acima). Modelos que usam `messages` ou `responses` exigiriam outro cliente no código.
-
-## Uso
-
-```bash
-streamlit run app.py
-```
-
-1. Envie um ou mais PDFs pela barra lateral e aguarde o processamento.
-2. Escolha o modelo.
-3. Faça perguntas no campo de chat.
-
-Os PDFs ficam indexados na pasta `db/`. Nas próximas execuções, já dá para perguntar sem enviar os arquivos de novo.
-
-## Solução de problemas
-
-| Erro | Causa e solução |
-|---|---|
-| `UndefinedValueError: OPENCODE_... not found` | Falta essa variável no `.env`. Use o `.env.example` como modelo. |
-| `401` | Chave de API ausente ou inválida. |
-| `403` | A chave não tem uma assinatura Go ativa que cubra o modelo. |
-| `MissingSessionID` | O cabeçalho `x-opencode-session` não foi enviado. O app já envia; se aparecer, verifique alterações em `rag_chatbot/chain.py`. |
-| Respostas sem relação com os documentos ou erro de dimensão no Chroma | O modelo de embeddings foi trocado depois de a base ser criada. Apague a pasta `db/` e envie os PDFs de novo. |
-
-## Limitações conhecidas
-
-- **PDFs reindexados a cada interação:** enquanto os arquivos continuam selecionados no campo de upload, o Streamlit reprocessa e adiciona os mesmos trechos à base a cada pergunta. Isso gera trechos duplicados e custo extra de embeddings. Depois de indexar, remova os arquivos do campo de upload.
-- **Pergunta duplicada no prompt:** a pergunta atual entra no histórico antes de ser enviada, então aparece duas vezes no prompt.
-- **Chaves `{` e `}` nas mensagens:** o histórico é tratado como template, então uma mensagem com chaves (por exemplo, um trecho de código ou JSON) pode causar erro.
-- **Uma base para todos:** não há separação por usuário ou por documento. Todos os PDFs enviados ficam na mesma base.
+* O armazenamento vetorial é persistido na pasta `db`.
+* As credenciais do Google devem estar no arquivo `credentials.json`.
+* O sistema foi projetado para ser simples de usar e facilmente adaptável para outros tipos de documentos ou modelos LLM.
+* Desenvolvido para facilitar a consulta e análise de informações em grandes volumes de documentos PDF, integrando IA generativa e busca semântica.
